@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beeline Uzbekistan - Qidiruv</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-yellow: #FFCC00;
+            --primary-yellow-hover: #e6b800;
+            --black: #000000;
+            --text-gray: #666666;
+            --light-bg: #f4f5f7;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--light-bg); color: var(--black); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        header { background-color: var(--white); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 1000; padding: 15px 0; }
+        .main-nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+        .logo-dot { width: 10px; height: 10px; background-color: var(--primary-yellow); border-radius: 50%; margin-left: 2px; }
+
+        /* Search Page */
+        .search-hero { padding: 60px 0; background: var(--white); border-bottom: 1px solid var(--border-color); }
+        .search-wrapper { max-width: 800px; margin: 0 auto; }
+        .search-input-group { display: flex; gap: 10px; }
+        #searchInput { width: 100%; padding: 20px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 18px; outline: none; }
+        #searchInput:focus { border-color: var(--primary-yellow); }
+
+        /* Results */
+        .results-section { padding: 40px 0; }
+        .result-item { background: var(--white); padding: 25px; margin-bottom: 15px; border-radius: 12px; box-shadow: var(--shadow-sm); display: block; border-left: 5px solid var(--primary-yellow); }
+        .result-item:hover { transform: translateX(10px); }
+        .result-title { font-weight: 700; font-size: 18px; color: var(--black); }
+        .result-desc { color: var(--text-gray); margin-top: 5px; }
+
+        footer { text-align: center; padding: 40px 0; color: var(--text-gray); font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container main-nav">
+            <a href="index.html" class="logo">beeline<span class="logo-dot"></span></a>
+            <a href="index.html"><i class="fas fa-home"></i> Bosh sahifa</a>
+        </div>
+    </header>
+
+    <section class="search-hero">
+        <div class="container">
+            <div class="search-wrapper">
+                <h2 style="margin-bottom: 20px;">Sizga nima kerak?</h2>
+                <div class="search-input-group">
+                    <input type="text" id="searchInput" placeholder="Tariflar, xizmatlar yoki savollarni izlash..." autofocus>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container results-section">
+        <div id="resultsList">
+            <!-- Simulated results -->
+            <div class="result-item" data-title="tariflar">
+                <div class="result-title">Tariflar</div>
+                <div class="result-desc">Barcha mavjud tarif rejalarimizni ko'ring.</div>
+            </div>
+            <div class="result-item" data-title="internet">
+                <div class="result-title">Internet paketlar</div>
+                <div class="result-desc">5 GB dan 50 GB gacha bo'lgan internet paketlari.</div>
+            </div>
+            <div class="result-item" data-title="rouming">
+                <div class="result-title">Rouming</div>
+                <div class="result-desc">Chet elda aloqada qolish uchun rouming xizmatlari.</div>
+            </div>
+            <div class="result-item" data-title="xizmatlar">
+                <div class="result-title">Xizmatlar</div>
+                <div class="result-desc">Beeline TV, Music va boshqa qo'shimcha xizmatlar.</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 Beeline Uzbekistan. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const results = document.querySelectorAll('.result-item');
+
+        searchInput.addEventListener('input', function() {
+            const filter = searchInput.value.toLowerCase();
+            
+            results.forEach(item => {
+                const title = item.getAttribute('data-title').toLowerCase();
+                if (title.includes(filter)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

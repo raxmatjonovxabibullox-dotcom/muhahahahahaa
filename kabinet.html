@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beeline Uzbekistan - Kabinetga kirish</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-yellow: #FFCC00;
+            --primary-yellow-hover: #e6b800;
+            --black: #000000;
+            --text-gray: #666666;
+            --light-bg: #f4f5f7;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--light-bg); color: var(--black); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+        
+        /* Layout */
+        .header-simple { background-color: var(--white); padding: 20px 0; border-bottom: 1px solid var(--border-color); text-align: center; }
+        .logo { font-size: 28px; font-weight: 800; display: inline-flex; align-items: center; }
+        .logo-dot { width: 10px; height: 10px; background-color: var(--primary-yellow); border-radius: 50%; margin-left: 2px; }
+        
+        .main-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+        
+        /* Login Card */
+        .login-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .login-card h2 { margin-bottom: 25px; font-weight: 800; }
+        
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--text-gray); }
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        .form-group input:focus { border-color: var(--primary-yellow); outline: none; }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-yellow);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+        .btn-submit:hover { background: var(--primary-yellow-hover); }
+        
+        .login-footer { margin-top: 20px; font-size: 14px; color: var(--text-gray); }
+        .login-footer a { color: var(--black); font-weight: 600; text-decoration: underline; }
+
+        footer { text-align: center; padding: 20px; color: var(--text-gray); font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <header class="header-simple">
+        <a href="index.html" class="logo">beeline<span class="logo-dot"></span></a>
+    </header>
+
+    <main class="main-wrapper">
+        <div class="login-card">
+            <h2>Shaxsiy kabinet</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Telefon raqami</label>
+                    <input type="text" placeholder="+998 XX XXX XX XX" required>
+                </div>
+                <div class="form-group">
+                    <label>Parol yoki SMS kod</label>
+                    <input type="password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="btn-submit">Kirish</button>
+            </form>
+            <div class="login-footer">
+                <p>Parolni unutdingizmi? <a href="#">Tiklash</a></p>
+                <p style="margin-top: 10px;">Yoki <a href="#">Ro'yxatdan o'tish</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Beeline Uzbekistan. Barcha huquqlar himoyalangan.
+    </footer>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.btn-submit');
+            btn.innerHTML = 'Kutilmoqda...';
+            btn.style.opacity = '0.7';
+            
+            // Simulyatsiya (2 soniyadan keyin)
+            setTimeout(() => {
+                alert('Tizim prototipi: Kirish muvaffaqiyatli bajarildi (demo).');
+                btn.innerHTML = 'Kirish';
+                btn.style.opacity = '1';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

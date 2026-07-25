@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beeline Uzbekistan - Bosh sahifa</title>
+    <!-- Google Fonts: Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-yellow: #FFCC00;
+            --primary-yellow-hover: #e6b800;
+            --black: #000000;
+            --dark-gray: #1f1f1f;
+            --text-gray: #666666;
+            --light-bg: #f4f5f7;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 20px rgba(0,0,0,0.1);
+            --shadow-hover: 0 15px 30px rgba(255, 204, 0, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Reusable Components */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-yellow {
+            background-color: var(--primary-yellow);
+            color: var(--black);
+        }
+
+        .btn-yellow:hover {
+            background-color: var(--primary-yellow-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--black);
+            color: var(--black);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--black);
+            color: var(--primary-yellow);
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: var(--black);
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .top-bar {
+            background-color: var(--light-bg);
+            padding: 5px 0;
+            font-size: 12px;
+            color: var(--text-gray);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-links a {
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .top-links a:hover {
+            color: var(--primary-yellow);
+        }
+
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-yellow);
+            border-radius: 50%;
+            margin-left: 2px;
+            display: inline-block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 15px;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary-yellow);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Hero Slider */
+        .hero {
+            position: relative;
+            height: 500px;
+            background-color: var(--black);
+            overflow: hidden;
+        }
+
+        .slider {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide-1 { background: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); }
+        .slide-2 { background: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1523206489230-c012c64b2b48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); }
+
+        .slide-content {
+            color: var(--white);
+            max-width: 600px;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .slide-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--primary-yellow);
+        }
+
+        .slide-text {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background-color: var(--primary-yellow);
+            transform: scale(1.2);
+        }
+
+        /* Quick Links */
+        .quick-links {
+            padding: 40px 0;
+            background-color: var(--white);
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .quick-card {
+            background-color: var(--light-bg);
+            padding: 25px 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .quick-card:hover {
+            background-color: var(--white);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-yellow);
+            transform: translateY(-5px);
+        }
+
+        .quick-card i {
+            font-size: 32px;
+            color: var(--primary-yellow);
+            margin-bottom: 15px;
+        }
+
+        .quick-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* Tariffs Section */
+        .tariffs {
+            padding: 80px 0;
+        }
+
+        .tariffs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .tariff-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-top: 5px solid var(--primary-yellow);
+        }
+
+        .tariff-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-10px);
+        }
+
+        .tariff-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: var(--black);
+            color: var(--primary-yellow);
+            padding: 5px 30px;
+            font-size: 12px;
+            font-weight: 700;
+            transform: rotate(45deg);
+        }
+
+        .tariff-name {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .tariff-price {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--black);
+        }
+
+        .tariff-price span {
+            font-size: 16px;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        .tariff-features {
+            margin-bottom: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 204, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--black);
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        .feature-details h5 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .feature-details p {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .tariff-card .btn {
+            width: 100%;
+        }
+
+        /* App Banner Section */
+        .app-banner {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-banner .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .app-content {
+            max-width: 500px;
+            z-index: 2;
+        }
+
+        .app-content h2 {
+            font-size: 36px;
+            color: var(--primary-yellow);
+            margin-bottom: 20px;
+        }
+
+        .app-content p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .store-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .store-btn {
+            background-color: var(--white);
+            color: var(--black);
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .store-btn:hover {
+            background-color: var(--primary-yellow);
+            transform: scale(1.05);
+        }
+
+        .store-btn i {
+            font-size: 24px;
+        }
+
+        .app-mockup {
+            position: relative;
+            height: 400px;
+            width: 400px;
+            background: radial-gradient(circle, rgba(255,204,0,0.2) 0%, rgba(0,0,0,0) 70%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone {
+            width: 220px;
+            height: 450px;
+            background-color: var(--primary-yellow);
+            border-radius: 30px;
+            border: 10px solid #333;
+            transform: rotate(-15deg);
+            box-shadow: 20px 20px 50px rgba(0,0,0,0.5);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--white);
+            padding: 60px 0 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--black);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-gray);
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-yellow);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--black);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-yellow);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-gray);
+            font-size: 13px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: rotate(-15deg) translateY(0px); }
+            50% { transform: rotate(-15deg) translateY(-20px); }
+            100% { transform: rotate(-15deg) translateY(0px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .tariffs-grid, .quick-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .app-banner .container { flex-direction: column; text-align: center; }
+            .app-mockup { margin-top: 50px; }
+            .store-buttons { justify-content: center; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero { height: 400px; }
+            .slide-title { font-size: 32px; }
+            .tariffs-grid, .quick-grid, .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-links">
+                <a href="#">Jismoniy shaxslarga</a>
+                <a href="#">Biznes uchun</a>
+            </div>
+            <div class="top-lang">
+                <span>O'zbekcha <i class="fas fa-chevron-down"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header id="header">
+        <div class="container main-nav">
+            <a href="index.html" class="logo">
+                beeline<span class="logo-dot"></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Bosh sahifa</a>
+                <a href="tariflar.html">Tariflar</a>
+                <a href="xizmatlar.html">Xizmatlar</a>
+                <a href="internet.html">Internet</a>
+                <a href="rouming.html">Rouming</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="btn btn-outline"><i class="fas fa-search"></i></a>
+                <a href="#" class="btn btn-yellow"><i class="fas fa-user"></i> Kabinetga kirish</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="hero">
+        <div class="slider" id="slider">
+            <div class="slide slide-1">
+                <div class="container">
+                    <div class="slide-content">
+                        <h1 class="slide-title">Yangi Yil, Yangi Tariflar!</h1>
+                        <p class="slide-text">Cheksiz ijtimoiy tarmoqlar va qo'shimcha internet paketlari bilan "Yangi" tarif rejasiga ulaning.</p>
+                        <a href="tariflar.html" class="btn btn-yellow">Batafsil ma'lumot</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide slide-2">
+                <div class="container">
+                    <div class="slide-content" style="display: none;" id="slide2-content">
+                        <h1 class="slide-title">Beeline TV - bepul tomosha qiling</h1>
+                        <p class="slide-text">O'zbek va jahon kinosi durdonalari, sport kanallari trafik sarfisiz sizning smartfoningizda.</p>
+                        <a href="xizmatlar.html" class="btn btn-yellow">Ulanish</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <span class="dot active" onclick="changeSlide(0)"></span>
+            <span class="dot" onclick="changeSlide(1)"></span>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <div class="quick-grid">
+                <div class="quick-card">
+                    <i class="fas fa-wallet"></i>
+                    <h4>Balansni to'ldirish</h4>
+                </div>
+                <div class="quick-card">
+                    <i class="fas fa-wifi"></i>
+                    <h4>Internet paketlar</h4>
+                </div>
+                <div class="quick-card">
+                    <i class="fas fa-sim-card"></i>
+                    <h4>Raqam tanlash</h4>
+                </div>
+                <div class="quick-card">
+                    <i class="fas fa-headset"></i>
+                    <h4>Yordam va qo'llab-quvvatlash</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Tariffs -->
+    <section class="tariffs">
+        <div class="container">
+            <h2 class="section-title">Ommabop tariflar</h2>
+            <div class="tariffs-grid">
+                
+                <!-- Card 1 -->
+                <div class="tariff-card">
+                    <div class="tariff-name">Yangi 1</div>
+                    <div class="tariff-price">20 000 <span>so'm/oy</span></div>
+                    
+                    <div class="tariff-features">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                            <div class="feature-details">
+                                <h5>5 GB</h5>
+                                <p>Barcha yo'nalishlar uchun</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div class="feature-details">
+                                <h5>Cheksiz</h5>
+                                <p>Tarmoq ichida qo'ng'iroqlar</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fab fa-telegram-plane"></i></div>
+                            <div class="feature-details">
+                                <h5>+ 2 GB</h5>
+                                <p>Ijtimoiy tarmoqlar uchun</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline">Ulanish</button>
+                </div>
+
+                <!-- Card 2 (Recommended) -->
+                <div class="tariff-card" style="border: 2px solid var(--primary-yellow);">
+                    <div class="tariff-badge">Xit</div>
+                    <div class="tariff-name">Yangi 2</div>
+                    <div class="tariff-price">35 000 <span>so'm/oy</span></div>
+                    
+                    <div class="tariff-features">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                            <div class="feature-details">
+                                <h5>15 GB</h5>
+                                <p>Barcha yo'nalishlar uchun</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div class="feature-details">
+                                <h5>Cheksiz</h5>
+                                <p>O'zbekiston bo'ylab</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fab fa-instagram"></i></div>
+                            <div class="feature-details">
+                                <h5>Cheksiz</h5>
+                                <p>Instagram, Telegram, Facebook</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-yellow">Ulanish</button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="tariff-card">
+                    <div class="tariff-name">Yangi 3</div>
+                    <div class="tariff-price">50 000 <span>so'm/oy</span></div>
+                    
+                    <div class="tariff-features">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                            <div class="feature-details">
+                                <h5>30 GB</h5>
+                                <p>Barcha yo'nalishlar uchun</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div class="feature-details">
+                                <h5>Cheksiz</h5>
+                                <p>O'zbekiston bo'ylab</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-tv"></i></div>
+                            <div class="feature-details">
+                                <h5>VIP</h5>
+                                <p>Beeline TV obunasi</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline">Ulanish</button>
+                </div>
+
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="tariflar.html" class="btn btn-outline" style="border-radius: 30px;">Barcha tariflarni ko'rish</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download Section -->
+    <section class="app-banner">
+        <div class="container">
+            <div class="app-content">
+                <h2>Beeline Uzbekistan ilovasi</h2>
+                <p>Barcha xizmatlar bir joyda! Ilovani yuklab oling, tarifingizni boshqaring, balansni to'ldiring va internet-paketlarni bir teginish orqali xarid qiling. Faqat ilova foydalanuvchilari uchun maxsus bonuslar!</p>
+                <div class="store-buttons">
+                    <a href="#" class="store-btn">
+                        <i class="fab fa-apple"></i>
+                        <div>
+                            <div style="font-size: 10px; font-weight: 400;">App Store'dan</div>
+                            <div>Yuklab oling</div>
+                        </div>
+                    </a>
+                    <a href="#" class="store-btn">
+                        <i class="fab fa-google-play"></i>
+                        <div>
+                            <div style="font-size: 10px; font-weight: 400;">Google Play'dan</div>
+                            <div>Yuklab oling</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="app-mockup">
+                <div class="phone"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        beeline<span class="logo-dot"></span>
+                    </a>
+                    <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 20px;">
+                        «Unitel» MChJ. Xizmatlar litsenziyalangan. O'zbekiston Respublikasi hududida ko'rsatiladi.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Xizmatlar</h4>
+                    <ul>
+                        <li><a href="tariflar.html">Tariflar</a></li>
+                        <li><a href="internet.html">Internet xizmatlari</a></li>
+                        <li><a href="#">Raqam tanlash</a></li>
+                        <li><a href="rouming.html">Rouming</a></li>
+                        <li><a href="#">Ko'ngilochar xizmatlar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Yordam</h4>
+                    <ul>
+                        <li><a href="#">Savol va javoblar</a></li>
+                        <li><a href="#">Qoplamalar xaritasi</a></li>
+                        <li><a href="#">Ofislar manzillari</a></li>
+                        <li><a href="#">Foydalanuvchi shartnomasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Aloqa</h4>
+                    <ul>
+                        <li><a href="tel:0611" style="font-size: 24px; font-weight: 700; color: var(--black);">0611</a></li>
+                        <li><a href="#">Beeline abonentlari uchun bepul</a></li>
+                        <li style="margin-top: 15px;"><a href="mailto:info@beeline.uz">info@beeline.uz</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Beeline Uzbekistan. Barcha huquqlar himoyalangan.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

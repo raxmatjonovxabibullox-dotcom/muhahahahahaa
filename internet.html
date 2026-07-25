@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beeline Uzbekistan - Internet paketlar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-yellow: #FFCC00;
+            --primary-yellow-hover: #e6b800;
+            --black: #000000;
+            --text-gray: #666666;
+            --light-bg: #f4f5f7;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--light-bg); color: var(--black); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Consistent Header */
+        header { background-color: var(--white); box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 1000; }
+        .main-nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        .logo { font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+        .logo-dot { width: 10px; height: 10px; background-color: var(--primary-yellow); border-radius: 50%; margin-left: 2px; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 600; font-size: 15px; position: relative; padding-bottom: 5px; }
+        .nav-links a.active { color: var(--primary-yellow); }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 3px; background-color: var(--primary-yellow); bottom: 0; left: 0; transition: var(--transition); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        /* Banner */
+        .page-banner { background-color: var(--black); color: var(--white); padding: 60px 0; text-align: center; }
+        .page-title { font-size: 40px; font-weight: 800; color: var(--primary-yellow); margin-bottom: 10px; }
+
+        /* Data Grid */
+        .internet-section { padding: 60px 0; }
+        .section-header { margin-bottom: 40px; }
+        .data-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        
+        .data-card {
+            background: var(--white);
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 4px solid var(--primary-yellow);
+        }
+        .data-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .data-vol { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+        .data-price { font-size: 18px; color: var(--text-gray); margin-bottom: 20px; }
+        .ussd-code { font-weight: 700; color: var(--black); background: var(--light-bg); padding: 5px 10px; border-radius: 5px; display: inline-block; }
+
+        /* Turbo Button Section */
+        .turbo-section { background: var(--white); padding: 60px 0; border-top: 1px solid var(--border-color); }
+        .turbo-box { display: flex; align-items: center; gap: 40px; background: #fffdf0; padding: 40px; border-radius: 16px; border: 1px dashed var(--primary-yellow); }
+        .turbo-info h2 { margin-bottom: 15px; }
+
+        footer { background-color: var(--white); padding: 40px 0; border-top: 1px solid var(--border-color); margin-top: 40px; text-align: center; color: var(--text-gray); font-size: 13px; }
+
+        @media (max-width: 992px) { .data-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .nav-links { display: none; } .data-grid { grid-template-columns: 1fr; } .turbo-box { flex-direction: column; text-align: center; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container main-nav">
+            <a href="index.html" class="logo">beeline<span class="logo-dot"></span></a>
+            <nav class="nav-links">
+                <a href="index.html">Bosh sahifa</a>
+                <a href="tariflar.html">Tariflar</a>
+                <a href="xizmatlar.html">Xizmatlar</a>
+                <a href="internet.html" class="active">Internet</a>
+                <a href="rouming.html">Rouming</a>
+            </nav>
+            <a href="#" style="font-weight: 700;">Kirish</a>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="container">
+            <h1 class="page-title">Internet paketlar</h1>
+            <p>O'zingizga mos hajmni tanlang va yuqori tezlikdan bahramand bo'ling.</p>
+        </div>
+    </section>
+
+    <main class="container internet-section">
+        <div class="section-header">
+            <h2>Oylik internet paketlar</h2>
+        </div>
+        <div class="data-grid">
+            <div class="data-card">
+                <div class="data-vol">5 GB</div>
+                <div class="data-price">30 000 so'm</div>
+                <div class="ussd-code">*105*5#</div>
+            </div>
+            <div class="data-card">
+                <div class="data-vol">10 GB</div>
+                <div class="data-price">45 000 so'm</div>
+                <div class="ussd-code">*105*10#</div>
+            </div>
+            <div class="data-card">
+                <div class="data-vol">20 GB</div>
+                <div class="data-price">60 000 so'm</div>
+                <div class="ussd-code">*105*20#</div>
+            </div>
+            <div class="data-card">
+                <div class="data-vol">50 GB</div>
+                <div class="data-price">90 000 so'm</div>
+                <div class="ussd-code">*105*50#</div>
+            </div>
+        </div>
+    </main>
+
+    <section class="turbo-section">
+        <div class="container turbo-box">
+            <div class="turbo-info">
+                <h2>Internet tugab qoldimi?</h2>
+                <p>Asosiy trafik tugagan bo'lsa, "Turbo" tugmalar yordamida tezlikni tiklang va cheklovlarsiz muloqotni davom ettiring.</p>
+            </div>
+            <a href="#" style="background: var(--black); color: var(--primary-yellow); padding: 15px 30px; border-radius: 8px; font-weight: 700;">Barcha Turbo paketlar</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 Beeline Uzbekistan. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+
+</body>
+</html>

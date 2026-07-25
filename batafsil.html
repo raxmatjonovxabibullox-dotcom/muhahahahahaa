@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beeline Uzbekistan - Batafsil ma'lumot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-yellow: #FFCC00;
+            --black: #000000;
+            --text-gray: #666666;
+            --light-bg: #f4f5f7;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--light-bg); color: var(--black); line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        /* Header */
+        header { background-color: var(--white); padding: 15px 0; border-bottom: 1px solid var(--border-color); }
+        .logo { font-size: 28px; font-weight: 800; display: flex; align-items: center; }
+        .logo-dot { width: 10px; height: 10px; background-color: var(--primary-yellow); border-radius: 50%; margin-left: 2px; }
+
+        /* Detail Section */
+        .detail-box { background: var(--white); padding: 40px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .title { font-size: 32px; font-weight: 800; margin-bottom: 20px; }
+        .price-tag { font-size: 28px; font-weight: 700; color: var(--primary-yellow); margin-bottom: 20px; }
+        
+        .specs { margin: 30px 0; }
+        .spec-item { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--border-color); }
+        
+        .action-btns { display: flex; gap: 15px; margin-top: 30px; }
+        .btn { padding: 15px 30px; border-radius: 8px; font-weight: 700; cursor: pointer; border: none; }
+        .btn-main { background: var(--primary-yellow); color: var(--black); }
+        .btn-sec { background: var(--black); color: var(--white); }
+
+        /* Breadcrumbs */
+        .breadcrumb { font-size: 13px; color: var(--text-gray); margin-bottom: 20px; }
+        
+        footer { text-align: center; padding: 40px; color: var(--text-gray); font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">beeline<span class="logo-dot"></span></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">Bosh sahifa > Tariflar > <strong>Yangi 2</strong></div>
+        
+        <div class="detail-box">
+            <h1 class="title">Yangi 2 tarif rejasi</h1>
+            <div class="price-tag">35 000 so'm/oy</div>
+            <p style="color: var(--text-gray);">Zamonaviy foydalanuvchilar uchun eng maqbul yechim. Cheksiz ijtimoiy tarmoqlar va katta internet hajmi.</p>
+
+            <div class="specs">
+                <div class="spec-item"><span>Internet</span> <span>15 GB</span></div>
+                <div class="spec-item"><span>Tarmoq ichi</span> <span>Cheksiz</span></div>
+                <div class="spec-item"><span>O'zbekiston bo'ylab</span> <span>Cheksiz</span></div>
+                <div class="spec-item"><span>Ijtimoiy tarmoqlar</span> <span>Cheksiz</span></div>
+                <div class="spec-item"><span>Ulanish kodi</span> <span>*110*02#</span></div>
+            </div>
+
+            <div class="action-btns">
+                <button class="btn btn-main">Ulanish</button>
+                <button class="btn btn-sec">Xususiyatlarini yuklab olish</button>
+            </div>
+        </div>
+
+        <div class="detail-box" style="margin-top: 20px;">
+            <h3>Muhim ma'lumotlar</h3>
+            <ul style="margin-left: 20px; margin-top: 15px; color: var(--text-gray);">
+                <li>Tarifga o'tish bepul.</li>
+                <li>Abonent to'lovi har 30 kunda yechib olinadi.</li>
+                <li>Agar balansda mablag' yetarli bo'lmasa, xizmatlar bloklanadi.</li>
+                <li>Foydalanilmagan trafik keyingi oyga o'tadi.</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Beeline Uzbekistan. Barcha huquqlar himoyalangan.
+    </footer>
+
+</body>
+</html>
